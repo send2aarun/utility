@@ -1,0 +1,21 @@
+[Unit]
+Description=SunPower PVS6 -> Solar Dashboard collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pi/pvs6_collector.py
+Restart=always
+RestartSec=10
+User=pi
+
+[Install]
+WantedBy=multi-user.target
+
+# Install on the Pi with:
+#   sudo cp pvs6-collector.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pvs6-collector
+# Check logs with:
+#   journalctl -u pvs6-collector -f

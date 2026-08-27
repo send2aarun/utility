@@ -1,0 +1,20 @@
+# Deploy on your Synology via Container Manager (or `docker compose up -d` over SSH).
+# 1. Copy this whole `backend` folder onto the Synology (e.g. /volume1/docker/solar-dashboard).
+# 2. Set your own API key below (anything long/random - this "locks" your data).
+# 3. In Container Manager > Project, point it at this folder and start it.
+#    Or via SSH: cd /volume1/docker/solar-dashboard && docker compose up -d
+services:
+  solar-api:
+    build: .
+    container_name: solar-dashboard-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=CHANGE_ME_TO_A_LONG_RANDOM_STRING
+      - PVS_IP=192.168.4.77
+      - PVS_PASSWORD=A0666
+      # - PVS_POLL_INTERVAL=300  # seconds, default 5 min
+      # - DASHBOARD_PASSWORD=CHOOSE_A_PASSWORD  # uncomment before exposing to the internet (QuickConnect/port forward)
+    volumes:
+      - ./data:/app/data

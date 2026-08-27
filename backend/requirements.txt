@@ -1,0 +1,4 @@
+# NiceGUI pulls in its own compatible fastapi/uvicorn/pydantic/python-multipart
+# versions - don't pin those separately, it causes pip dependency conflicts.
+nicegui==3.14.0
+requests==2.32.3
